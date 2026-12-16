@@ -556,14 +556,14 @@ const PAGE_URL='https://azkar.tevhidim.com/';
 const UI={
  ar:{title:'حصني',subtitle:'أذكار الصباح والمساء',morning:'أذكار الصباح',evening:'أذكار المساء',
   cont:'تابع من حيث توقّفت',doneToday:'أتممتها اليوم',prev:'السابق',next:'التالي',fadl:'فضله:',src:'التخريج',fromBook:'من «حصن المسلم»',
-  lang:'اللغة',voice:'القارئ',v1:'الدريهم',v2:'القارئ الثاني',theme:'المظهر',auto:'تلقائي',day:'نهار',night:'ليل',view:'العرض',one:'ذكر واحد',seq:'متتابعة',size:'حجم الخط',calm:'القراءة الهادئة',on:'تشغيل',off:'إيقاف',
+  lang:'اللغة',voice:'القارئ',v1:'القارئ الأول',v2:'القارئ الثاني',theme:'المظهر',auto:'تلقائي',day:'نهار',night:'ليل',view:'العرض',one:'ذكر واحد',seq:'متتابعة',size:'حجم الخط',calm:'القراءة الهادئة',on:'تشغيل',off:'إيقاف',
   shareOne:'مشاركة هذا الذكر عبر واتساب',sharePage:'مشاركة رابط الصفحة عبر واتساب',home:'الرئيسية',restart:'ابدأ هذه القائمة من جديد',accept:'تقبّل الله منك',
   book:n=>'حصن المسلم من أذكار الكتاب والسنة، الذكر رقم '+n,
   credits:'منصة Tevhidim · وتواصوا بالحق',
   shareTail:'— حصني',pageMsg:'حصني — أذكار الصباح والمساء'},
  tr:{title:'Kalkanım',subtitle:'Sabah ve Akşam Zikirleri',morning:'Sabah Zikirleri',evening:'Akşam Zikirleri',
   cont:'Kaldığın yerden devam et',doneToday:'Bugün tamamlandı',prev:'Önceki',next:'Sonraki',fadl:'Fazileti:',src:'Kaynak',fromBook:"Hisnu'l-Muslim'den",
-  lang:'Dil',voice:'Okuyucu',v1:'Dureyhim',v2:'İkinci okuyucu',theme:'Görünüm',auto:'Otomatik',day:'Gündüz',night:'Gece',view:'Görünüm şekli',one:'Tek zikir',seq:'Art arda',size:'Yazı boyutu',calm:'Sakin okuma',on:'Açık',off:'Kapalı',
+  lang:'Dil',voice:'Okuyucu',v1:'Birinci okuyucu',v2:'İkinci okuyucu',theme:'Görünüm',auto:'Otomatik',day:'Gündüz',night:'Gece',view:'Görünüm şekli',one:'Tek zikir',seq:'Art arda',size:'Yazı boyutu',calm:'Sakin okuma',on:'Açık',off:'Kapalı',
   shareOne:"Bu zikri WhatsApp'ta paylaş",sharePage:"Sayfa bağlantısını WhatsApp'ta paylaş",home:'Ana sayfa',restart:'Bu listeyi baştan başlat',accept:'Allah kabul etsin',
   book:n=>"Hisnu'l-Muslim, zikir no: "+n,
   credits:'Tevhidim · Ve Tevâsav bi’l-Hak',
@@ -572,7 +572,7 @@ const UI={
 function toAr(n){return String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])}
 const LISTS={m:ITEMS.filter(x=>x.list!=='e'),e:ITEMS.filter(x=>x.list!=='m')};
 const SIZES=[.85,1,1.15,1.3,1.45];
-const R2_ON=false;   // القارئ الثاني موقوف حتى يكتمل فحص مقاطعه
+const R2_ON=true;    // أُعيد بقرار المالك 2026-12-16 قبل اكتمال الفحص؛ مقطع 81 مساءً مستثنى لأنه معروف الخطأ
 const KEY='hisni-v1';
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 let S={theme:'auto',lang:'ar',voice:'d',view:'one',size:1,calm:false,m:{date:'',idx:0,c:{},fin:false},e:{date:'',idx:0,c:{},fin:false}};
@@ -694,7 +694,7 @@ function paintRing(btn,it){
 const AVAR=[77,78,89,90];   // في المساء: التسجيل الكامل (صيغة الصباح ثم «وإذا أمسى قال…»)
 const AMORN=[80,81];        // تسجيل الدريهم بصيغة الصباح فقط
 let AU=null, AUkey=null;
-const R2={m:[75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96],e:[75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,96,97]};
+const R2={m:[75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96],e:[75,76,77,78,79,80,82,83,84,85,86,87,88,89,90,91,92,96,97]};  // 81 مساءً: المقطع فيه جزء من الذكر 89
 const hasAudio=it=>S.voice==='r2'?R2[cur].includes(it.id):true;
 function audioSrc(it){
   if(S.voice==='r2') return 'audio/r2/'+it.id+(cur==='e'?'-e':'')+'.mp4';
