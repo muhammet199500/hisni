@@ -161,6 +161,7 @@ body.calm .dots{visibility:hidden}
 [data-lang="tr"] .dhikr.long{text-align:start;text-align-last:auto}
 .dhikr p+p{margin-top:.45em}
 .dhikr .q{font-family:var(--quran);color:var(--acc);line-height:2.05}
+.nw{white-space:nowrap}
 /* وضع اللغتين معًا: العربية ثم المعنى التركي تحتها */
 .dhikr .ar{font-family:var(--matn);direction:rtl;line-height:1.95}
 .dhikr .tr{font-family:var(--tr);direction:ltr;font-size:.66em;line-height:1.62;color:var(--mu);text-align:start}
@@ -173,8 +174,8 @@ body.calm .dots{visibility:hidden}
 .card{position:relative}
 .controls{position:relative;--cw:132px}
 #read .controls .nav{min-width:48px;padding:0 2px}
-.listen{position:absolute;top:50%;transform:translateY(-50%);inset-inline-start:calc(50% - var(--cw) / 2 - 50px);width:38px;height:38px;flex:none;border-radius:50%;border:0;background:var(--accBg);color:var(--acc);display:grid;place-items:center;cursor:pointer;z-index:2;transition:opacity .2s}
-.listen svg{width:17px;height:17px}
+.listen{position:absolute;top:50%;transform:translateY(-50%);inset-inline-start:calc(50% - var(--cw) / 2 - 52px);width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--accBg);color:var(--acc);display:grid;place-items:center;cursor:pointer;z-index:2;transition:opacity .2s}
+.listen svg{width:19px;height:19px}
 .listen .pa{display:none}.listen.playing .pl{display:none}.listen.playing .pa{display:block}
 .listen.loading{opacity:.55}.listen.err{opacity:.3;cursor:default}
 .aprog{position:absolute;inset-inline:30px;top:0;height:2px;border-radius:2px;background:var(--acc);opacity:0;transform-origin:left;transform:scaleX(0);transition:opacity .3s}
@@ -250,7 +251,8 @@ body:not(.reading) .only-read{display:none}
 .src-ref{font-size:13px;line-height:1.9;color:var(--mu)}
 .src-book{font-size:12px;color:var(--mu);margin-top:10px;opacity:.85}
 
-@media (max-width:340px){#read .controls .nav{min-width:44px;padding:0}.listen{width:32px;height:32px;inset-inline-start:calc(50% - var(--cw) / 2 - 36px)}.listen svg{width:16px;height:16px}}
+@media (max-width:374px){#read .controls .nav{min-width:44px;padding:0}.listen{width:38px;height:38px;inset-inline-start:calc(50% - var(--cw) / 2 - 42px)}.listen svg{width:17px;height:17px}}
+@media (max-width:340px){.listen{width:34px;height:34px;inset-inline-start:calc(50% - var(--cw) / 2 - 37px)}.listen svg{width:16px;height:16px}}
 @media (max-height:720px){.controls{--cw:112px}.counter:not(.mc){width:112px;height:112px}.counter:not(.mc) .num{font-size:38px}.card{padding:16px;margin:8px 0 10px}.fit{gap:.7em}.home-body{gap:14px}.home-title h1{font-size:34px}.quote p{font-size:17.5px}}
 @media (min-width:700px){.screen{padding-left:max(18px,calc(50vw - 300px));padding-right:max(18px,calc(50vw - 300px))}.hero{margin:0 calc(-1 * max(18px,calc(50vw - 300px)));height:clamp(300px,44vh,420px)}#home .top{inset-inline:max(18px,calc(50vw - 300px))}#flow{margin-left:0;margin-right:0;padding-left:0;padding-right:0}}
 @media (min-width:960px){
@@ -472,7 +474,7 @@ const ITEMS = [
   srcAr:'الحاكم وصححه، ووافقه الذهبي، ١/ ٥٤٥، وانظر: صحيح الترغيب والترهيب، ١/ ٢٧٣.', srcTr:"Hâkim, sahih olduğunu söylemiş ve Zehebî de (1/545) ona muvafakat etmiştir. Bkz: Sahîhu't-Tergîb ve't-Terhîb (1/273)." },
 
 { id:89, list:'b', count:1,
-  arM:'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ: فَتْحَهُ، وَنَصْرَهُ، وَنورَهُ، وَبَرَكَتَهُ، وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ',
+  arM:'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ: فَتْحَهُ، وَنَصْرَهُ، وَنُورَهُ، وَبَرَكَتَهُ، وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ',
   arE:'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذِهِ اللَّيْلَةِ: فَتْحَهَا، وَنَصْرَهَا، وَنُورَهَا، وَبَرَكَتَهَا، وَهُدَاهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهَا، وَشَرِّ مَا بَعْدَهَا',
   trM:"Biz sabahladık ve bütün mülk de âlemlerin Rabbi olan Allah'a ait olarak sabahladı. Allah'ım! Senden bu günün hayrını, fethini, zaferini, nurunu, bereketini ve hidayetini isterim. Ve onun içindeki şerden ve ondan sonrasının şerrinden sana sığınırım.",
   trE:"Biz Allah'ın (kulu) olarak akşamladık, bütün mülk de âlemlerin Rabbi olan Allah'ın olarak akşamladı. Allah'ım! Senden bu gecenin fethini, zaferini, nurunu, bereketini ve hidayetini isterim. Onda bulunan şerden ve ondan sonra gelecek şerden sana sığınırım.",
@@ -637,7 +639,7 @@ function back(){ if(history.state&&history.state.r) history.back(); else goHome(
 /* ===== النص ===== */
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function fmtAr(s){
-  return esc(s).replace(/﴿[^﴾]*﴾/g,m=>'<span class="q">'+m+'</span>').replace(/⟦([^⟧]*)⟧/g,'<span class="q">$1</span>');
+  return esc(s).replace(/(\S+) (\u06DD[٠-٩]+)/g,'<span class="nw">$1\u00A0$2</span>').replace(/﴿[^﴾]*﴾/g,m=>'<span class="q">'+m+'</span>').replace(/⟦([^⟧]*)⟧/g,'<span class="q">$1</span>');
 }
 function textOf(it,L){
   const ev=cur==='e'; L=L||S.lang;
