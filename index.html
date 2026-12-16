@@ -183,6 +183,13 @@ body.calm .dots{visibility:hidden}
 .nav .ic svg{width:24px;height:24px}
 .nav .lb{white-space:nowrap;line-height:1}
 [dir="ltr"] #prev .ic svg,[dir="rtl"] #next .ic svg{transform:scaleX(-1)}
+/* لكل زر لونه: العدّاد أخضر فاتح، الاستماع ذهبي، السابق والتالي أخضر غامق، الإعدادات رمادي ورقي */
+#read .listen{background:#F3E6C4;color:#8A6416}
+.nav .ic{background:var(--acc);color:#F4EFE2}
+#read .more{background:#E6E2D6;color:var(--ink)}
+[data-theme="dark"] #read .listen{background:rgba(217,178,106,.18);color:#E2C27E}
+[data-theme="dark"] .nav .ic{background:#A9D3BC;color:#0F2E2A}
+[data-theme="dark"] #read .more{background:rgba(237,232,220,.10);color:#EDE8DC}
 .listen{position:absolute;top:50%;transform:translateY(-50%);inset-inline-start:calc(50% - var(--cw) / 2 - 52px);width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--accBg);color:var(--acc);display:grid;place-items:center;cursor:pointer;z-index:2;transition:opacity .2s}
 .listen svg{width:19px;height:19px}
 .listen .pa{display:none}.listen.playing .pl{display:none}.listen.playing .pa{display:block}
